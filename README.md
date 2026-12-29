@@ -1,5 +1,7 @@
 # A midpoint test for random stable lattices without aggregate demand
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25749338)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Negative answer to the substitutes-only extension in [Juárez, Neme and Oviedo, GEB 132 (2022), author version §6, p. 18](https://arxiv.org/pdf/2002.08156#page=18). With four firms and unit-demand workers, stochastic dominance on ex post stable matrices need not have joins, even for a Boolean deterministic lattice. For finite strict subset preferences with substitutes, the ordered-representation construction works exactly when every stable pair conserves edge counts under join and meet. Not a characterization of arbitrary orders or a priority claim.

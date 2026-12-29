@@ -36,5 +36,7 @@
       "url": "https://arxiv.org/pdf/2408.17067"
     }
   ],
-  "scope": "Negative answer to the substitutes-only extension in [Juárez, Neme and Oviedo, GEB 132 (2022), author version §6, p. 18](https://arxiv.org/pdf/2002.08156#page=18). With four firms and unit-demand workers, stochastic dominance on ex post stable matrices need not have joins, even for a Boolean deterministic lattice. For finite strict subset preferences with substitutes, the ordered-representation construction works exactly when every stable pair conserves edge counts under join and meet. Not a characterization of arbitrary orders or a priority claim."
+  "scope": "Negative answer to the substitutes-only extension in [Juárez, Neme and Oviedo, GEB 132 (2022), author version §6, p. 18](https://arxiv.org/pdf/2002.08156#page=18). With four firms and unit-demand workers, stochastic dominance on ex post stable matrices need not have joins, even for a Boolean deterministic lattice. For finite strict subset preferences with substitutes, the ordered-representation construction works exactly when every stable pair conserves edge counts under join and meet. Not a characterization of arbitrary orders or a priority claim.",
+  "doi": "10.5281/zenodo.25749338",
+  "zenodoDoi": "10.5281/zenodo.25749338"
 }
