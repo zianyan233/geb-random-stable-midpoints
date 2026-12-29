@@ -1,0 +1,40 @@
+{
+  "title": "A midpoint test for random stable lattices without aggregate demand",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0, pinned Mathlib, 11 standard-axiom checks. Acceptable-edge rules, substitutes, stable cube, worker comparisons, law identification, no join over all real laws and midpoint obstruction. Strict preference implementation, translation to the economic model and the general midpoint characterization are proved on paper.",
+  "problemSources": [
+    {
+      "label": "Juárez, Neme and Oviedo · Games and Economic Behavior 132 (2022), 255–273",
+      "url": "https://doi.org/10.1016/j.geb.2021.12.005"
+    },
+    {
+      "label": "Author version §6, p. 18 · extension beyond LAD",
+      "url": "https://arxiv.org/pdf/2002.08156#page=18"
+    },
+    {
+      "label": "Definition 2, p. 11 · side comparisons",
+      "url": "https://arxiv.org/pdf/2002.08156#page=11"
+    },
+    {
+      "label": "Faenza and Zhang · Mathematical Programming 197 (2023), 721–760",
+      "url": "https://doi.org/10.1007/s10107-022-01838-z"
+    },
+    {
+      "label": "En and Faenza · deterministic lattice realization",
+      "url": "https://arxiv.org/pdf/2504.17916"
+    },
+    {
+      "label": "Karzanov · cardinal monotonicity and rotations",
+      "url": "https://arxiv.org/pdf/2408.17067"
+    }
+  ],
+  "scope": "Negative answer to the substitutes-only extension in [Juárez, Neme and Oviedo, GEB 132 (2022), author version §6, p. 18](https://arxiv.org/pdf/2002.08156#page=18). With four firms and unit-demand workers, stochastic dominance on ex post stable matrices need not have joins, even for a Boolean deterministic lattice. For finite strict subset preferences with substitutes, the ordered-representation construction works exactly when every stable pair conserves edge counts under join and meet. Not a characterization of arbitrary orders or a priority claim."
+}

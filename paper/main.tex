@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.85in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RS}{\mathcal R}
+\newcommand{\SM}{\mathcal S}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\title{A midpoint test for random stable lattices\\without aggregate demand}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Substitutes alone do not give a lattice of random stable matchings under worker stochastic dominance. Four firms suffice. Every worker wants at most one job, the deterministic lattice is Boolean, and the matrix of employment probabilities even identifies the entire lottery. Two lotteries nevertheless have upper bounds and no join. This answers the extension question of Ju\'arez, Neme and Oviedo in the negative. We also characterize when their ordered representation and dual lattice construction survive: it suffices to test the midpoint of every pair of stable matchings. Equivalently, replacing the pair by its deterministic join and meet must preserve every edge count.
+\end{abstract}
+
+\section{The question}
+Ju\'arez, Neme and Oviedo \cite{JNO} study random stable matchings under substitutes and the law of aggregate demand (LAD). Their \href{https://arxiv.org/pdf/2002.08156\#page=18}{author version, Section 6, p.~18}, singles out markets with substitutes but without LAD and concludes: \emph{Then, the lattice structure of the set of random stable matchings for these markets is still an open problem, left for future research.} We use their incidence matrices, ordered decompositions and side comparisons (author version, Theorems 1 and 2 and Definition 2). The question concerns these economic comparisons, not an arbitrary order on a set.
+
+There are finite disjoint sides of firms and workers. Each agent strictly ranks all subsets of the opposite side. From a menu the agent chooses the highest ranked subset. Substitutability means that an item chosen from a menu remains chosen from any smaller menu retaining it. LAD means that enlarging a menu cannot decrease the number chosen. We impose substitutes on both sides, but not LAD. An edge is a firm--worker pair; a matching is a set of edges. Each side's aggregate choice $C_F$ or $C_W$ acts on edge sets by taking the union of the agents' choices from their incident menus.
+
+A matching $X$ is stable if both sides choose $X$ from itself and no absent edge is chosen by both sides when added to $X$. Write $\SM$ for the stable set and
+\[
+ \RS=\operatorname{conv}\{\chi_X:X\in\SM\},
+\]
+where $\chi_X$ is the incidence vector. Lotteries with the same edge probabilities describe the same random matching. No stability constraints on fractional vectors beyond ex post stability are imposed.
+
+By the deterministic lattice and opposition theorem \cite{Blair}, $\SM$ is a nonempty lattice for the firm order
+\[
+ X\ge_F Y\quad\Longleftrightarrow\quad C_F(X\cup Y)=X,
+\]
+and the corresponding worker order is its reverse. Write $\vee,\wedge$ for the firm join and meet. We do \emph{not} assume that either operation is computed by choice from the union. An ordered representation is a probability distribution on a chain in this lattice with the specified edge marginals. We omit zero weights and merge duplicates.
+
+For an agent $a$, compare two attainable rosters by $U\ge_a V$ if the choice from $U\cup V$ is $U$. Given ordered representations, the first dominates the second for $a$ if at each roster of $a$ in the second, the first puts at least as much mass as the second on rosters weakly above that roster. Require this for every agent on the relevant side. This is the tail test of \cite{JNO}. For unit-demand workers, even without ordered representations, the test is just ordinary first-order stochastic dominance on jobs and unemployment. Testing at all ranks is equivalent: for an omitted threshold use the lowest supported rank above it in the second law, or the right-hand tail is zero. This comparison depends only on the matrix.
+
+\begin{theorem}\label{neg}
+There is a substitutable market with unit-demand workers in which the worker order on $\RS$ has two elements with common upper bounds but no least upper bound. Its deterministic worker lattice is the Boolean lattice on three elements. Every random matching identifies its unique lottery, but not every lottery is supported on a chain.
+\end{theorem}
+
+\begin{theorem}\label{test}
+In any market as above the following conditions are equivalent.
+\begin{enumerate}
+\item Every member of $\RS$ has an ordered representation.
+\item For every $X,Y\in\SM$, $(\chi_X+\chi_Y)/2$ has an ordered representation.
+\item For every $X,Y\in\SM$,
+\begin{equation}\label{val}
+ \chi_X+\chi_Y=\chi_{X\vee Y}+\chi_{X\wedge Y}.
+\end{equation}
+\end{enumerate}
+When these hold, the ordered representation is unique and the two side orders on $\RS$ give dual distributive lattices. The operations act pointwise on aligned quantiles.
+\end{theorem}
+The test characterizes the \emph{ordered-representation construction}. We do not infer from a failed test alone that every separately defined marginal order fails to be a lattice. Theorem~\ref{neg} proves a failure of the order itself.
+
+\section{Employment probabilities that record intersections}
+Let $I=\{1,2,3\}$. There are four firms $f,g_1,g_2,g_3$. Workers $x_i,y_i$ have the following acceptable jobs, best first:
+\[
+ x_i:\ g_i,f,\qquad y_i:\ f,g_i.
+\]
+Each $g_i$ wants at most one worker, preferring $y_i$ to $x_i$ and accepting only these two. For every nonempty $K\subseteq I$ there is one more worker $d_K$ who accepts only $f$. All thirteen workers have unit demand. For each unit-demand agent put the listed singletons above the empty set in the indicated order and all remaining sets strictly below it in any strict order.
+
+Firm $f$ takes $x_i$ if offered and otherwise $y_i$ if offered, separately for each $i$. It also takes every offered $d_K$ for which no $x_i$ with $i\in K$ is offered. This is a strict-preference rule. Call a bundle feasible if it contains at most one of each $x_i,y_i$ pair and contains no $d_K$ together with any $x_i$ for $i\in K$. Rank feasible bundles first, lexicographically by the three slot entries ($x_i$ above $y_i$ above vacancy), then by the seven membership bits for the $d_K$ in a fixed order, preferring presence. Put infeasible bundles below all feasible ones in arbitrary strict order. Maximization first fills the three slots independently because all extra workers may be omitted. It then includes every compatible extra worker. The choices are substitutes: each selected worker remains selected on deleting other offers. But adding $x_1$ to $\{y_1,d_{\{1\}}\}$ reduces the number chosen from two to one.
+
+\paragraph{All stable outcomes.}
+In a stable matching an acceptable edge is present if and only if neither endpoint faces a higher conflicting offer in the current matching. For a present edge this follows from individual rationality; for an absent one it is the test for a block. For fixed $i$, abbreviate the four edge indicators for $fx_i,fy_i,g_ix_i,g_iy_i$ by $u,v,w,z$. The four tests read
+\[
+ u=1-w,\qquad v=1-u,\qquad w=1-z,\qquad z=1-v .
+\]
+Consequently $v=w=1-u$ and $z=u$. Let $T$ consist of the indices with $v=1$. At these indices both workers get their first choice; at the others both get their second. Finally,
+\[
+ fd_K\text{ is present}\quad\Longleftrightarrow\quad K\subseteq T.
+\]
+Conversely these assignments satisfy every test, since the extra workers never displace a slot occupant. Thus exactly eight matchings are stable. The workers' order is inclusion of $T$: all workers gain weakly as $T$ grows, and the $x_i$ detect each missing bit.
+
+\paragraph{The whole random set.}
+For any law of $T$ put $p_K=\pr(K\subseteq T)$, with $p_\varnothing=1$. Each $p_K$ for nonempty $K$ is the employment probability of $d_K$. Each ordinary worker's first-choice probability is $p_{\{i\}}$ and the probability of receiving an acceptable job is one. Hence the full worker comparison is coordinatewise comparison of the seven $p_K$. The law is uniquely recovered, in decreasing order of set size, by
+\[
+ \pr(T=K)=p_K-\sum_{L\supsetneq K}\pr(T=L).
+\]
+In particular there is no freedom to replace a lottery on two incomparable states by a chain lottery with the same matrix.
+
+\paragraph{Two incompatible upper bounds.}
+Write $12$ for $\{1,2\}$ and similarly for other sets. Each row below puts half its mass on each displayed state. For readability the seven probabilities are doubled.
+\[
+\begin{array}{c|c|rrrrrrr}
+ &\text{states}&1&2&3&12&13&23&123\\ \hline
+ P&12,3&1&1&1&1&0&0&0\\
+ Q&13,2&1&1&1&0&1&0&0\\
+ R&123,\varnothing&1&1&1&1&1&1&1\\
+ S&12,13&2&1&1&1&1&0&0
+\end{array}
+\]
+Both $R$ and $S$ dominate $P$ and $Q$. A least upper bound would have to lie below both, so its undoubled coordinates would satisfy
+\[
+ p_{12},p_{13}\ge\tfrac12,\qquad p_1\le\tfrac12,\qquad p_{123}=0.
+\]
+This is impossible since
+\[
+ p_1+p_{123}-p_{12}-p_{13}=\pr(T=\{1\})\ge0 .
+\]
+The contradiction excludes \emph{all} interpolating lotteries, not just equal-weight ones. Also $P$ cannot have an ordered representation by identification and incomparability. This proves Theorem~\ref{neg}. In this example \eqref{val} fails on the edge $fd_{123}$ for the states $12,3$: only their union hires this worker.
+
+\section{Why the midpoint test is exact}
+A choice $C$ induced by strict preferences obeys consistency: if $C(V)\subseteq U\subseteq V$, then $C(U)=C(V)$. Together with substitutes this gives
+\[
+ C(U\cup V)=C(C(U)\cup V),
+\]
+since all items of $U$ rejected in $U$ are also rejected in $U\cup V$. These facts hold on each side. They give transitivity of the roster comparison on self-chosen sets: if $A$ beats $B$ and $B$ beats $D$, reducing the triple union in the two orders gives $C(A\cup D)=A$.
+
+\begin{lemma}\label{interval}
+Distinct stable matchings are incomparable by set inclusion. Along a chain of stable matchings every edge occurs on an interval of the chain.
+\end{lemma}
+\begin{proof}
+If one stable set properly contains another, each extra edge is chosen by both endpoints in the larger set, hence by substitutes when added alone to the smaller set. This is a block. Next suppose $X\ge_F Y\ge_F Z$ and $e\in X\cap Z$. The firm chooses $e$ from $X\cup Y$ and the worker from $Y\cup Z$ by opposition. Both choose it from $Y\cup\{e\}$. Thus $e\in Y$.
+\end{proof}
+
+\begin{lemma}\label{endpoint}
+Let $H$ be the union of a nonempty family of stable sets. If $C_F(H)$ is stable, it is their join. Dually, if $C_W(H)$ is stable, it is their meet. For a chain these choices are respectively its highest and lowest members in firm order.
+\end{lemma}
+\begin{proof}
+Write $U=C_F(H)$. Consistency gives $C_F(U\cup X)=U$ for each member $X$. For any upper bound $V$, $C_F(V\cup X)=V$ for every $X$. Thus every edge in $H\setminus V$ is rejected from $V\cup H$ by substitutes. Consistency and individual rationality give $C_F(V\cup H)=V$, hence $C_F(V\cup U)=V$. This proves leastness when $U$ is stable. For a chain take $V$ to be its top; then $V\subseteq H$, so $C_F(H)=V$ directly. Reverse sides for the other assertion.
+\end{proof}
+
+\paragraph{Identification on chains.}
+Suppose a matrix has an ordered representation. Its positive coordinates give the union $H$ of the support. Lemma~\ref{endpoint} determines its first member $U$ in descending firm order. If the support has more than one member, some edge of $U$ disappears at the very first change and can never return, by Lemma~\ref{interval}. Therefore the weight of $U$ is the smallest marginal on its edges. Every other edge of $U$ has at least this weight. A zero-one matrix has only the corresponding point mass, covering also the empty matching. Otherwise subtract the first weighted incidence vector, renormalize the remainder and repeat. This proves uniqueness whenever an ordered representation exists.
+
+\paragraph{Necessity.}
+Condition 1 implies 2. Take distinct $X,Y$ and a chain representation of their midpoint. It is not a point mass. Its first weight is strictly between zero and one and is the marginal of a disappearing edge. The only such marginal is $1/2$. Reading the chain in reverse gives the same last weight. Thus the support has exactly two members. Its union is $X\cup Y$, so Lemma~\ref{endpoint} identifies these members as $X\vee Y$ and $X\wedge Y$. This proves \eqref{val}, trivial also for $X=Y$.
+
+\paragraph{Sufficiency.}
+Assume \eqref{val}. Choose a strictly increasing integer rank $r$ on the finite firm order, for instance the size of the principal ideal. Among all laws realizing a given matrix choose one maximizing the expectation of $3^{r(X)}$. The constraint set is a nonempty compact slice of a finite simplex. If two incomparable members have positive mass, remove the smaller of the two masses from each and add that much to each of their join and meet. Equation \eqref{val} keeps every marginal fixed. The term at the join alone outweighs the two removed terms, because its rank exceeds both ranks by at least one. This contradicts maximality. The maximizing law is ordered. This argument does not require rational weights.
+
+\paragraph{Distributivity and the random operations.}
+Equation \eqref{val} also forces the deterministic lattice to be distributive. Indeed, there cannot be distinct $A,B$ having both the same join and the same meet with some $D$: subtraction would give $\chi_A=\chi_B$. This excludes both the five-element diamond (take three middle elements) and the pentagon (take the two interior elements of the long chain and the interior element of the other chain). The standard forbidden-sublattice criterion gives distributivity.
+
+Represent each matrix $x$ by its unique decreasing firm chain $X(t)$ on $0<t\le1$, using consecutive intervals open on the left and closed on the right, with lengths equal to the weights. For each firm, the tail tests against $y$ are equivalent to $X(t)(f)\ge_f Y(t)(f)$ everywhere. Indeed at the threshold $Y(t)(f)$ the second tail has length at least $t$, and the first tail is an initial interval. The converse follows by transitivity. Thus the firm comparison is exactly pointwise comparison of chains. For workers reverse a common finite partition of the two lists. Opposition gives the dual comparison.
+
+Refine the two partitions together. Both $X(t)\vee Y(t)$ and $X(t)\wedge Y(t)$ are decreasing by monotonicity. Taking the respective averages of their incidence vectors therefore gives matrices whose unique ordered representations are precisely these lists after merging repeats. The pointwise universal properties now give the random join and meet; distributivity holds pointwise as well. This finishes Theorem~\ref{test}.
+
+\paragraph{A boundary check.}
+Retain just the three singleton extra workers in Section 2. The same menu $\{y_1,d_{\{1\}}\}$ still witnesses a fall in demand upon adding $x_1$. Yet every edge indicator on the stable cube is constant, a bit or its complement, so union and intersection conserve its sum. Theorem~\ref{test} applies. In contrast, the full example preserves the same deterministic order but records joint rather than just individual events.
+
+\section{Comparison and verification}
+Blair's Example 5.2 \cite{Blair} already shows that a deterministic lattice need not be distributive. That does not establish failure of a random join. En and Faenza \cite{EF} realize general deterministic lattices by imposing join constraints that remove states. Here the extra workers remove no states: their employment reveals intersection probabilities. The obstruction uses the probabilities of four events in a Boolean lattice.
+
+Faenza and Zhang \cite{FZ} obtain affine representability via rotations under cardinal monotonicity; Karzanov \cite{K} also uses cardinal monotonicity with linearly ordered workers. An affine map from ideal indicators to edge indicators implies \eqref{val}, because union and intersection preserve the sum of ideal indicators. We do not present that implication or the LAD case as new. The converse test here starts with a representation of each midpoint, recovers its two endpoints without equal quotas, and uses a linear objective on laws instead of constructing rotations. Once ordered representations are available, aligning their weights follows the comparison method of \cite{JNO}. Neither the deterministic order alone nor the known affine result under LAD decides the example. No priority claim is made.
+
+The portable Lean module models the acceptable edges of Section 2. It checks substitutes, individual rationality and absence of blocking pairs as equations, the exact stable cube, the worker order, identification from employment probabilities, the two upper bounds, and nonexistence of an interpolant and of a join. It also checks failure of ordered representation at $P$. The eight real masses parameterize laws on the cube. Extending the choice predicates to full strict rankings, the identification of this finite encoding with the economic model, and the general midpoint theorem are paper arguments. No library of economic definitions is needed to check the module.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{JNO} N.~Ju\'arez, P.~Neme and J.~Oviedo.
+\href{https://doi.org/10.1016/j.geb.2021.12.005}{Lattice structure of the random stable set in many-to-many matching markets}.
+Games and Economic Behavior 132 (2022), 255--273.
+\href{https://arxiv.org/pdf/2002.08156}{Author version v5}, pp.~5--6, 8, 11, 15, 18.
+\bibitem{Blair} C.~Blair. The lattice structure of the set of stable matchings with multiple partners.
+Mathematics of Operations Research 13 (1988), 619--628.
+\bibitem{EF} C.~En and Y.~Faenza.
+\href{https://arxiv.org/pdf/2504.17916}{All finite lattices are stable matching lattices}.
+arXiv:2504.17916, manuscript dated April 9, 2026.
+\bibitem{FZ} Y.~Faenza and X.~Zhang.
+\href{https://doi.org/10.1007/s10107-022-01838-z}{Affinely representable lattices, stable matchings, and choice functions}.
+Mathematical Programming 197 (2023), 721--760.
+\href{https://arxiv.org/pdf/2011.06763}{Author version}, Theorems 1.4 and 1.6.
+\bibitem{K} A.~V.~Karzanov.
+\href{https://arxiv.org/pdf/2408.17067}{Stable matchings, choice functions, and linear orders}.
+arXiv:2408.17067v3 (2025).
+\end{thebibliography}
+\end{document}
